@@ -1,7 +1,7 @@
-const tasks = [];
-const tasksList = document.getElementById("list");
-const addTaskInput = document.getElementById("add");
-const tasksCounter = document.getElementById("tasks-counter");
+let tasks = [];
+let tasksList = document.getElementById("list");
+let addTaskInput = document.getElementById("add");
+let tasksCounter = document.getElementById("tasks-counter");
 
 console.log("Working");
 // add tasks to the dom
@@ -12,10 +12,8 @@ function addTaskToDOM(task) {
     task.done ? "checked" : ""
   }class="custom-checkbox">
           <label for="${task.id}">${task.text}</label>
-          <i class="fa-solid fa-trash" class="delete" data-id="${
-            task.id
-          }" ></i>`;
-  // <img src="bin.svg" class="delete" data-id="${task.id}" /> `;
+          <i class="fa-solid fa-trash delete" data-id="${task.id}"></i>`;
+  // <img src="bin.svg" class="delete" data-id="${task.id}" /> ` ;
 
   tasksList.append(li);
 }
@@ -90,21 +88,23 @@ function handleInputKeypress(e) {
     addTask(task);
   }
 }
-// handling click listener for id(s)
+// handling click listener for id(s)==
 function handleClickListener(e) {
   const target = e.target;
-  console.log(target);
 
-  if (target.className === "delete") {
+  if (target.classList.contains("delete")) {
     const taskId = target.dataset.id;
     deleteTask(taskId);
     return;
-  } else if (target.className === "custom-checkbox") {
-    const taskId = target.dataset.id;
+  } else if (target.classList.contains("custom-checkbox")) {
+    const taskId = target.id;
     toggleTask(taskId);
     return;
   }
 }
 
-addTaskInput.addEventListener("keypress", handleInputKeypress);
-document.addEventListener("click", handleClickListener);
+function initializeApp() {
+  addTaskInput.addEventListener("keypress", handleInputKeypress);
+  document.addEventListener("click", handleClickListener);
+}
+initializeApp();
